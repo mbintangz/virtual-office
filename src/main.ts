@@ -8,7 +8,8 @@ import { createSkinStore } from './data/skinStore';
 import { ROLES, type AgentState, type OfficeView, type RoleId } from './data/types';
 import { createOffice, type Theme } from './scene/office';
 import { createPanels, wibTime } from './ui/panels';
-import { createSkinPanel } from './ui/skinPanel';
+import { loadModel } from './scene/modelSkin';
+import { createSkinPanel, MODEL_TYPE } from './ui/skinPanel';
 
 const params = new URLSearchParams(location.search);
 const demo = params.get('demo') === '1';
@@ -48,6 +49,14 @@ const skinStore = createSkinStore(typeof indexedDB === 'undefined' ? undefined :
 const loader = new THREE.TextureLoader();
 const skinPanel = createSkinPanel(document.querySelector('#skins')!, skinStore, (role, blob) => {
   if (!blob) return office.agents.setSkin(role, null);
+  if (blob.type === MODEL_TYPE) {
+    blob
+      .arrayBuffer()
+      .then(loadModel)
+      .then((m) => office.agents.setModel(role, m))
+      .catch(() => office.agents.setModel(role, null)); // model rusak → chibi
+    return;
+  }
   const url = URL.createObjectURL(blob);
   loader.load(
     url,

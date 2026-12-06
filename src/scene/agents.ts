@@ -5,6 +5,7 @@ import { DESKS, path, seatOf, SPOTS, type IdleSpot, type Place, type Pt } from '
 import { ROLE_INFO, ROLES, type AgentState, type AgentStatus, type RoleId } from '../data/types';
 import { createChibi, type Chibi } from './chibi';
 import { artPoseOf, artTexture, preloadArt } from './chibiArt';
+import { createModelSkin, type ModelSkin } from './modelSkin';
 import { createSkinSprite, type SkinPose, type SkinSprite } from './skinSprite';
 
 const WALK = 1.2;
@@ -58,6 +59,8 @@ export interface Agent {
   /** disembunyikan karena diganti skin lokal */
   skinned: boolean;
   skin: SkinSprite | null;
+  /** model .glb lokal (menggantikan chibi; ikut rotasi agent, bukan billboard) */
+  model: ModelSkin | null;
   /** chibi original 2D (default), null = belum kemuat / mode 3D */
   art: SkinSprite | null;
 }
@@ -70,6 +73,8 @@ export interface Agents {
   update(dt: number, t: number, now: number): void;
   /** Pasang skin lokal (null = balik ke chibi). */
   setSkin(role: RoleId, tex: THREE.Texture | null): void;
+  /** Pasang model .glb lokal (null = balik ke chibi). Menimpa skin gambar. */
+  setModel(role: RoleId, model: { scene: THREE.Group; animations: THREE.AnimationClip[] } | null): void;
   /** posisi grup tiap agent (buat sprite skin) */
   readonly hits: THREE.Mesh[];
 }
@@ -131,9 +136,28 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
       atSlot: 0,
       skinned: false,
       skin: null,
+      model: null,
       art: null,
     };
   }
+
+  const clearSkins = (a: Agent) => {
+    for (const k of ['skin', 'model'] as const) {
+      const sk = a[k];
+      if (!sk) continue;
+      a.chibi.group.remove(sk.group);
+      sk.dispose();
+      a[k] = null;
+    }
+  };
+  /** Chibi/gambar default cuma kelihatan kalau nggak ada skin/model lokal. */
+  const showDefault = (a: Agent) => {
+    const own = !!a.skin || !!a.model;
+    a.skinned = own;
+    a.chibi.labelAnchor.position.y = a.skin || a.art ? LABEL_Y_ART : LABEL_Y_3D;
+    if (a.art) a.art.group.visible = !own;
+    a.chibi.body.visible = !own && !a.art;
+  };
 
   const slotFor = (self: RoleId, place: Place): number => {
     if (place === self || !(place in SPOTS)) return 0;
@@ -214,19 +238,21 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
     },
     setSkin(role, tex) {
       const a = list[role];
-      if (a.skin) {
-        a.chibi.group.remove(a.skin.group);
-        a.skin.dispose();
-        a.skin = null;
-      }
+      clearSkins(a);
       if (tex) {
         a.skin = createSkinSprite(tex);
         a.chibi.group.add(a.skin.group);
       }
-      a.skinned = !!tex;
-      a.chibi.labelAnchor.position.y = tex || a.art ? LABEL_Y_ART : LABEL_Y_3D;
-      if (a.art) a.art.group.visible = !tex;
-      a.chibi.body.visible = !tex && !a.art;
+      showDefault(a);
+    },
+    setModel(role, model) {
+      const a = list[role];
+      clearSkins(a);
+      if (model) {
+        a.model = createModelSkin(model);
+        a.chibi.group.add(a.model.group);
+      }
+      showDefault(a);
     },
     wave(role, text, now) {
       const a = list[role];
@@ -290,7 +316,7 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
         }
         const arrived = a.route.length === 0;
         const act = a.state === 'idle' && a.plan && a.plan.activity !== 'desk' && arrived ? (a.plan.activity as Activity) : null;
-        if (useArt && !a.skin) {
+        if (useArt && !a.skin && !a.model) {
           const tex = artTexture(role, artPoseOf(a.state, act, walking > 0, a.waveT !== null));
           if (tex && !a.art) {
             a.art = createSkinSprite(tex, false);
@@ -305,14 +331,15 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
             a.art.group.rotation.y = FACE_CAMERA - g.rotation.y;
           }
         }
+        const ownPose: SkinPose =
+          a.waveT !== null ? 'wave' : walking ? 'walk' : a.state === 'idle' ? (arrived && a.target?.seated ? 'sit' : 'idle') : a.state;
         if (a.skin) {
-          const pose: SkinPose =
-            a.waveT !== null ? 'wave' : walking ? 'walk' : a.state === 'idle' ? (arrived && a.target?.seated ? 'sit' : 'idle') : a.state;
-          a.skin.setPose(pose, a.waveT ?? t, act);
+          a.skin.setPose(ownPose, a.waveT ?? t, act);
           // sprite nggak ikut rotasi grup
           a.skin.group.rotation.y = FACE_CAMERA - g.rotation.y;
         }
-        if (!a.skin && !a.art) a.chibi.animate(t, {
+        if (a.model) a.model.setPose(ownPose, t, act);
+        if (!a.skin && !a.model && !a.art) a.chibi.animate(t, {
           state: a.state,
           activity: act,
           seated: arrived && !!a.target?.seated,
