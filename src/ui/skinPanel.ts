@@ -1,4 +1,5 @@
 import { guessRole } from '../data/cutout';
+import { isModelFile, validateModel } from '../data/model';
 import { validateFile, type SkinStore } from '../data/skinStore';
 import { ROLE_INFO, ROLES, type RoleId } from '../data/types';
 import { processSkin, type Processed } from './skinImage';
@@ -27,8 +28,13 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
  * - Per slot: Ganti / Hapus. Reset semua.
  * Gambar cuma disimpan di IndexedDB browser ini, nggak pernah dikirim ke mana pun.
  */
+export const MODEL_TYPE = 'model/gltf-binary';
+const isModelBlob = (b: Blob) => b.type === MODEL_TYPE;
+
 export function createSkinPanel(root: HTMLElement, store: SkinStore, onChange: (role: RoleId, blob: Blob | null) => void) {
   const urls = new Map<RoleId, string>();
+  /** role yang skin-nya model .glb (pratinjau = tulisan, bukan gambar) */
+  const models = new Set<RoleId>();
   let staged: Staged[] = [];
   root.className = 'skin-panel';
   root.hidden = true;
@@ -38,6 +44,8 @@ export function createSkinPanel(root: HTMLElement, store: SkinStore, onChange: (
   const setUrl = (role: RoleId, blob: Blob | null) => {
     const old = urls.get(role);
     if (old) URL.revokeObjectURL(old);
+    if (blob && isModelBlob(blob)) models.add(role);
+    else models.delete(role);
     if (blob) urls.set(role, URL.createObjectURL(blob));
     else urls.delete(role);
   };
@@ -158,7 +166,7 @@ export function createSkinPanel(root: HTMLElement, store: SkinStore, onChange: (
         'p',
         'note',
         store.available
-          ? 'Gambar cuma disimpan di browser ini, nggak diupload ke mana pun. Latar putih/polos dihapus otomatis & gambar di-crop biar tinggi avatar sama.'
+          ? 'Gambar & model .glb cuma disimpan di browser ini, nggak diupload ke mana pun. Latar putih/polos dihapus otomatis & gambar di-crop biar tinggi avatar sama. Model .glb (glTF 2.0, maks 16 MB) bisa dipilih per orang.'
           : 'Browser ini nggak bisa nyimpen gambar (mode privat?). Avatar tetap chibi original.',
       ),
     );
@@ -178,19 +186,31 @@ export function createSkinPanel(root: HTMLElement, store: SkinStore, onChange: (
       const slot = el('div', 'slot');
       slot.style.setProperty('--accent', ROLE_INFO[role].accent);
       const url = urls.get(role);
-      const prev = el('div', url ? 'prev checker' : 'prev');
-      if (url) prev.style.backgroundImage = `url("${url}")`;
-      else prev.textContent = ROLE_INFO[role].name[0];
-      const pick = el('label', 'btn', url ? 'Ganti' : 'Pilih gambar');
+      const isModel = models.has(role);
+      const prev = el('div', url && !isModel ? 'prev checker' : 'prev');
+      if (url && !isModel) prev.style.backgroundImage = `url("${url}")`;
+      else prev.textContent = isModel ? '🧊 3D' : ROLE_INFO[role].name[0];
+      const pick = el('label', 'btn', url ? 'Ganti' : 'Pilih gambar / .glb');
       const input = el('input');
       input.type = 'file';
-      input.accept = 'image/png,image/jpeg,image/webp';
+      input.accept = 'image/png,image/jpeg,image/webp,.glb,model/gltf-binary';
       input.disabled = !store.available;
       pick.append(input);
       const err = el('small', 'err');
       input.addEventListener('change', async () => {
         const f = input.files?.[0];
         if (!f) return;
+        if (isModelFile(f)) {
+          const head = new Uint8Array(await f.slice(0, 8).arrayBuffer());
+          const badModel = validateModel(f, head);
+          if (badModel) {
+            err.textContent = badModel;
+            return;
+          }
+          await save(role, new Blob([f], { type: MODEL_TYPE }));
+          render();
+          return;
+        }
         const bad = validateFile(f);
         if (bad) {
           err.textContent = bad;
@@ -251,6 +271,6 @@ export function createSkinPanel(root: HTMLElement, store: SkinStore, onChange: (
       render();
       root.hidden = false;
     },
-    thumb: (role: RoleId) => urls.get(role) ?? null,
+    thumb: (role: RoleId) => (models.has(role) ? null : (urls.get(role) ?? null)),
   };
 }
