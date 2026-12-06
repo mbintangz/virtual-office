@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build / test output
+dist/
+coverage/
+test-results/
+playwright-report/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env & secrets (Firebase secret cuma di GitHub Secrets, jangan di repo)
+.env
+.env.*
+!.env.example
+*.secret.json
+serviceAccount*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude local settings
+.claude/settings.local.json
