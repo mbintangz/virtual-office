@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { isDaytime } from './data/derive';
-import { createPoller, startPolling, type PollMeta } from './data/github';
+import { createPoller, startPolling, type PollMeta, STATUS_REPO, WATCH_REPO } from './data/github';
 import { pickGreeting } from './data/greetings';
 import { planAgents, type AgentPlan } from './data/idle';
 import { createRealtime, RT_URL } from './data/realtime';
@@ -94,7 +94,7 @@ const showSource = () => {
   showLive();
 };
 
-const poller = createPoller({ owner: 'mbintangz', repo: 'dinosaur_rush', fetchFn: demo ? demoFetch : undefined, onView: render });
+const poller = createPoller({ ...WATCH_REPO, statusOwner: STATUS_REPO.owner, statusRepo: STATUS_REPO.repo, fetchFn: demo ? demoFetch : undefined, onView: render });
 startPolling(poller, {
   isHidden: () => document.hidden,
   onVisibility: (cb) => document.addEventListener('visibilitychange', cb),

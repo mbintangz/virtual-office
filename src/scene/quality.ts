@@ -1,5 +1,5 @@
 import type * as THREE from 'three';
-import { createFpsSampler, nextTier } from '../../../src/render/quality';
+import { createFpsSampler, nextTier } from '../data/fps';
 import { isTier, OFFICE_TIERS, type Tier } from '../data/quality';
 import type { Ambient } from './ambient';
 import type { Lighting } from './lighting';

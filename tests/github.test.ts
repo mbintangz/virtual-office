@@ -203,3 +203,16 @@ test('raw failure backs off to 60 s; external realtime status skips raw status f
   expect(calls.some((c) => c.url.includes('status.json'))).toBe(false);
   expect(views[1].v.agents.rukia.state).toBe('review');
 });
+
+test('status.json dibaca dari repo VO, plan + API dari repo game yang dipantau', async () => {
+  const calls: string[] = [];
+  const fetchFn = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    calls.push(String(input));
+    return happy(String(input), init);
+  }) as typeof fetch;
+  const poller = createPoller({ owner: 'game', repo: 'g', statusOwner: 'vo', statusRepo: 'v', fetchFn, onView: () => {} });
+  await poller.tick(t0);
+  expect(calls.find((u) => u.includes('status.json'))).toMatch(/^https:\/\/raw\.githubusercontent\.com\/vo\/v\/office-status\/status\.json/);
+  expect(calls.find((u) => u.includes('raw.githubusercontent.com') && !u.includes('status.json'))).toMatch(/\/game\/g\/development\//);
+  expect(calls.filter((u) => u.includes('api.github.com')).every((u) => u.includes('/repos/game/g'))).toBe(true);
+});

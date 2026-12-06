@@ -13,7 +13,7 @@ export interface Ambient {
 }
 
 const WIB = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
-const MASCOT_URL = new URL('../assets/dino_bronto.glb', document.baseURI).href;
+const MASCOT_URL = new URL('./assets/dino_bronto.glb', document.baseURI).href;
 
 /**
  * Patung maskot: semua mesh GLB digabung jadi 1 mesh warna per-vertex (±25 draw call → 1).

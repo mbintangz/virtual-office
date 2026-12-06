@@ -19,6 +19,10 @@ export const DELAYED_INTERVAL_MS = 60_000;
 const LOW_QUOTA = 6;
 export const DEFAULT_PLAN = 'docs/superpowers/plans/2026-12-06-sprint1-core-runner.md';
 export const STATUS_BRANCH = 'office-status';
+/** Repo game yang dipantau: tim kerjanya di sana (PR, CI, jurnal, plan sprint). */
+export const WATCH_REPO = { owner: 'mbintangz', repo: 'dinosaur_rush' } as const;
+/** Repo VO ini: branch office-status (status.json) tinggal di sini. */
+export const STATUS_REPO = { owner: 'mbintangz', repo: 'virtual-office' } as const;
 
 export interface PollMeta {
   delayed: boolean;
@@ -38,14 +42,19 @@ class RateLimited extends Error {
 }
 
 export function createPoller(opts: {
+  /** Repo yang dipantau (PR, CI, jurnal, plan sprint). */
   owner: string;
   repo: string;
+  /** Repo tempat branch office-status (default = repo yang dipantau). */
+  statusOwner?: string;
+  statusRepo?: string;
   fetchFn?: typeof fetch;
   onView: (v: OfficeView, meta: PollMeta) => void;
 }): Poller {
   const fetchFn = opts.fetchFn ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
   const api = `https://api.github.com/repos/${opts.owner}/${opts.repo}`;
   const raw = `https://raw.githubusercontent.com/${opts.owner}/${opts.repo}`;
+  const statusRaw = `https://raw.githubusercontent.com/${opts.statusOwner ?? opts.owner}/${opts.statusRepo ?? opts.repo}`;
   const etags = new Map<string, { etag: string; body: unknown }>();
 
   let status: string | null = null;
@@ -59,8 +68,8 @@ export function createPoller(opts: {
   let delayed = false;
   let rawFailed = false;
 
-  async function getRaw(path: string, now: Date): Promise<string | null> {
-    const res = await fetchFn(`${raw}/${path}?t=${now.getTime()}`, { cache: 'no-store' });
+  async function getRaw(path: string, now: Date, base = raw): Promise<string | null> {
+    const res = await fetchFn(`${base}/${path}?t=${now.getTime()}`, { cache: 'no-store' });
     if (res.status === 404) return null;
     if (res.status === 429) throw new RateLimited(null);
     if (!res.ok) throw new Error(`raw ${res.status}`);
@@ -89,7 +98,7 @@ export function createPoller(opts: {
   }
 
   async function pollRaw(now: Date) {
-    if (!external) status = await getRaw(`${STATUS_BRANCH}/status.json`, now);
+    if (!external) status = await getRaw(`${STATUS_BRANCH}/status.json`, now, statusRaw);
     if (now.getTime() < nextPlanAt) return;
     nextPlanAt = now.getTime() + PLAN_INTERVAL_MS;
     const s = status;
