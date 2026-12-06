@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { CHIBI_LOOKS, CHIBI_POSES, chibiSvg, handAt, shade } from '../../office/src/art/chibiSvg';
-import { ROLES } from '../../office/src/data/types';
+import { CHIBI_LOOKS, CHIBI_POSES, chibiSvg, handAt, shade } from '../src/art/chibiSvg';
+import { ROLES } from '../src/data/types';
 
 test('every role × pose renders a well-formed SVG with its own iris gradient', () => {
   for (const r of ROLES)

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { createSkinStore, fitSize, validateFile } from '../../office/src/data/skinStore';
+import { createSkinStore, fitSize, validateFile } from '../src/data/skinStore';
 
 test('fitSize keeps ratio under 512', () => {
   expect(fitSize(2048, 1024)).toEqual({ w: 512, h: 256 });

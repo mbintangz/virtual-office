@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { OFFICE_TIERS } from '../../office/src/data/quality';
+import { OFFICE_TIERS } from '../src/data/quality';
 
 test('tier specs per spec v3', () => {
   expect(OFFICE_TIERS.high.shadows).toBe(true);

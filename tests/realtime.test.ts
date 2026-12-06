@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { createRealtime } from '../../office/src/data/realtime';
+import { createRealtime } from '../src/data/realtime';
 
 class FakeES {
   static last: FakeES;

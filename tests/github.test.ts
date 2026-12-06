@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
-import { ciFromCheckRuns, createPoller, startPolling, type PollMeta } from '../../office/src/data/github';
-import type { OfficeView } from '../../office/src/data/types';
+import { ciFromCheckRuns, createPoller, startPolling, type PollMeta } from '../src/data/github';
+import type { OfficeView } from '../src/data/types';
 
 type Handler = (url: string, init?: RequestInit) => Response;
 

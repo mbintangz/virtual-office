@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { contentBounds, edgeStats, guessRole, needsCutout, padBox, removeBackground, type Img } from '../../office/src/data/cutout';
+import { contentBounds, edgeStats, guessRole, needsCutout, padBox, removeBackground, type Img } from '../src/data/cutout';
 
 /** Gambar sintetis: latar putih, lingkaran garis gelap berisi putih (kayak mata/baju putih) di tengah. */
 function figure(w = 40, h = 60, bg = [255, 255, 255, 255]): Img {

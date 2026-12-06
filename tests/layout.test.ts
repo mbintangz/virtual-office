@@ -13,8 +13,8 @@ import {
   type Pt,
   type Rect,
   type ZoneId,
-} from '../../office/src/data/layout';
-import { ROLES } from '../../office/src/data/types';
+} from '../src/data/layout';
+import { ROLES } from '../src/data/types';
 
 const inRect = (p: Pt, r: Rect) => p.x >= r.x && p.x <= r.x + r.w && p.z >= r.z && p.z <= r.z + r.d;
 const cross = (p: Pt, q: Pt, r: Pt) => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);

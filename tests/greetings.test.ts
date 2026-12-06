@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { GREETINGS, pickGreeting, WAITING_GREETING } from '../../office/src/data/greetings';
-import { ROLES } from '../../office/src/data/types';
+import { GREETINGS, pickGreeting, WAITING_GREETING } from '../src/data/greetings';
+import { ROLES } from '../src/data/types';
 
 test('never repeats last greeting', () => {
   for (let i = 0; i < 200; i++) expect(pickGreeting('ichigo', 'kerja', GREETINGS.ichigo[0], Math.random)).not.toBe(GREETINGS.ichigo[0]);

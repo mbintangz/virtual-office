@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { countCheckboxes, deriveView, eventsToJournal, isDaytime, isStale, parseStatus } from '../../office/src/data/derive';
+import { countCheckboxes, deriveView, eventsToJournal, isDaytime, isStale, parseStatus } from '../src/data/derive';
 
 const now = new Date('2026-12-06T14:00:00Z'); // 21:00 WIB
 const base = { status: null, planMd: null, openPrs: 0, ci: 'unknown' as const, events: [] };

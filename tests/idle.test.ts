@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { planAgents, STRETCH_MS, type AgentPlan } from '../../office/src/data/idle';
-import { ROLES, type AgentState, type RoleId } from '../../office/src/data/types';
+import { planAgents, STRETCH_MS, type AgentPlan } from '../src/data/idle';
+import { ROLES, type AgentState, type RoleId } from '../src/data/types';
 
 const T0 = Date.parse('2026-12-06T03:00:00Z'); // 10:00 WIB
 const all = (s: AgentState) => Object.fromEntries(ROLES.map((r) => [r, s])) as Record<RoleId, AgentState>;
