@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:14:32Z",
+  "updatedAt": "2026-12-07T15:14:57Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -23,9 +23,9 @@
       "since": "2026-12-06T14:25:57Z"
     },
     "ulqiorra": {
-      "state": "kerja",
-      "task": "Benerin status VO yang basi",
-      "since": "2026-12-07T15:13:43Z"
+      "state": "idle",
+      "task": "",
+      "since": "2026-12-07T15:14:57Z"
     },
     "inoue": {
       "state": "nunggu",
