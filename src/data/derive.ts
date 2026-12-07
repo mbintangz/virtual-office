@@ -10,6 +10,7 @@ import {
   type RoleId,
   type StatusFile,
 } from './types';
+import { meetingView } from './meeting';
 
 const STALE_MS = 2 * 60 * 60 * 1000;
 const WIB_OFFSET_H = 7;
@@ -109,11 +110,14 @@ export function deriveView(
     const s = file?.agents[role] ?? { state: 'idle' as const, task: '', since: '' };
     agents[role] = { ...s, stale: isStale(s, now) };
     if (s.since && (s.state !== 'idle' || s.task)) {
-      statusItems.push({ at: s.since, who: ROLE_INFO[role].name, kind: 'status', text: s.task ? `${s.state}: ${s.task}` : s.state });
+      const label = s.state === 'rapat' ? '🗣️ rapat' : s.state;
+      statusItems.push({ at: s.since, who: ROLE_INFO[role].name, kind: 'status', text: s.task ? `${label}: ${s.task}` : label });
     }
   }
+  const mv = meetingView(agents);
   return {
-    agents,
+    agents: mv.agents,
+    meeting: mv.meeting,
     activeCount: ROLES.filter((r) => agents[r].state !== 'idle').length,
     sprintProgress: input.planMd ? countCheckboxes(input.planMd) : null,
     openPrs: input.openPrs,

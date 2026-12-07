@@ -178,8 +178,9 @@ async function demoFetch(input: RequestInfo | URL): Promise<Response> {
       updatedAt: ago(1),
       agents: {
         aizen: { state: 'kerja', task: 'Susun backlog Sprint 2', since: ago(12) },
-        rukia: { state: 'nunggu', task: 'Nanya ke tangbin soal misi stage', since: ago(5) },
-        ichigo: { state: 'kerja', task: 'Bangun virtual office', since: ago(30) },
+        rukia: { state: 'rapat', task: 'Kontrak tekstur procedural dino', since: ago(5) },
+        ichigo: { state: 'rapat', task: 'Kontrak tekstur procedural dino', since: ago(5) },
+        byakuya: { state: 'rapat', task: 'Kontrak tekstur procedural dino', since: ago(6) },
         urahara: { state: 'review', task: 'Tes Sprint 1 di HP', since: ago(8) },
         ulqiorra: { state: 'kerja', task: 'Cek deploy Pages', since: ago(180) },
         inoue: { state: 'idle', task: '', since: ago(60) },

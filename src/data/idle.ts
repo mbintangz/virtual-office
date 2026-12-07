@@ -2,7 +2,8 @@
 import { ROLES, type AgentState, type RoleId } from './types';
 
 export type Activity = 'main_game' | 'kopi' | 'mi_instan' | 'ngobrol' | 'baca' | 'peregangan' | 'tidur';
-export type Spot = 'sofa' | 'game' | 'kopi' | 'pantry' | 'rak' | 'jendela' | 'tengah' | 'desk';
+/** `rapat` = kursi meja rapat, cuma dipakai status rapat (bukan aktivitas idle). */
+export type Spot = 'sofa' | 'game' | 'kopi' | 'pantry' | 'rak' | 'jendela' | 'tengah' | 'rapat' | 'desk';
 
 export interface AgentPlan {
   readonly activity: Activity | 'desk';

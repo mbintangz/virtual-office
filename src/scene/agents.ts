@@ -12,7 +12,11 @@ const WALK = 1.2;
 const RUN = 2.5;
 const MAX_RUN_S = 3;
 const WAVE_S = 2.5;
-const STATE_EMOJI: Record<AgentState, string> = { kerja: '⌨️', review: '🔍', nunggu: '✋', idle: '💤' };
+const STATE_EMOJI: Record<AgentState, string> = { kerja: '⌨️', review: '🔍', nunggu: '✋', idle: '💤', rapat: '🗣️' };
+/** Tiap berapa detik giliran ngomong di rapat pindah. */
+const TALK_TURN_S = 3.5;
+/** Pose gambar/skin: rapat = duduk. */
+const skinState = (s: AgentState): SkinPose => (s === 'rapat' ? 'sit' : s);
 const ACT_BUBBLE: Record<Activity, string> = {
   main_game: '🎮',
   kopi: '☕',
@@ -23,7 +27,7 @@ const ACT_BUBBLE: Record<Activity, string> = {
   tidur: 'Zzz',
 };
 /** Tinggi duduk per tempat (y group chibi). */
-const SEAT_Y: Partial<Record<Place, number>> = { game: 0.08, sofa: 0.24, pantry: 0.46 };
+const SEAT_Y: Partial<Record<Place, number>> = { game: 0.08, sofa: 0.24, pantry: 0.46, rapat: 0.22 };
 const DESK_SEAT_Y = 0.22;
 /** Arah hadap kamera isometrik. */
 export const FACE_CAMERA = Math.PI / 4;
@@ -45,6 +49,8 @@ export interface Agent {
   readonly bubble: HTMLDivElement;
   readonly say: HTMLDivElement;
   state: AgentState;
+  /** kursi rapat (cuma kalau state rapat) */
+  seat: number;
   plan: AgentPlan | null;
   target: Target | null;
   targetKey: string;
@@ -67,7 +73,7 @@ export interface Agent {
 
 export interface Agents {
   readonly list: Record<RoleId, Agent>;
-  setStatus(role: RoleId, s: AgentStatus & { stale: boolean }): void;
+  setStatus(role: RoleId, s: AgentStatus & { stale: boolean; seat?: number }): void;
   setPlans(plans: Record<RoleId, AgentPlan>): void;
   wave(role: RoleId, text: string, now: number): boolean;
   update(dt: number, t: number, now: number): void;
@@ -124,6 +130,7 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
       bubble,
       say,
       state: 'idle',
+      seat: 0,
       plan: null,
       target: null,
       targetKey: '',
@@ -168,13 +175,14 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
 
   const retarget = (a: Agent) => {
     const busy = a.state !== 'idle';
-    const atDesk = busy || !a.plan || a.plan.spot === 'desk';
-    const place: Place = atDesk ? a.role : (a.plan!.spot as IdleSpot);
+    const meeting = a.state === 'rapat';
+    const atDesk = (busy && !meeting) || (!busy && (!a.plan || a.plan.spot === 'desk'));
+    const place: Place = meeting ? 'rapat' : atDesk ? a.role : (a.plan!.spot as IdleSpot);
     const standAtDesk = a.state === 'nunggu' || (!busy && atDesk);
-    const key = `${place}|${standAtDesk}`;
+    const key = `${place}|${standAtDesk}|${meeting ? a.seat : ''}`;
     if (a.target && a.targetKey === key) return;
     a.targetKey = key;
-    const slot = slotFor(a.role, place);
+    const slot = meeting ? a.seat : slotFor(a.role, place);
     const tgt = placeTarget(a.role, place, slot, standAtDesk);
     a.target = tgt;
     const g = a.chibi.group.position;
@@ -209,6 +217,7 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
   const refreshBubble = (a: Agent) => {
     const act = a.state === 'idle' && a.plan && a.plan.activity !== 'desk' ? (a.plan.activity as Activity) : null;
     if (a.bubble.dataset.kind === 'poof') return;
+    if (a.state === 'rapat') return; // bubble 💬 gantian diatur di update()
     a.bubble.textContent = a.state === 'nunggu' ? '!' : act && a.route.length === 0 ? ACT_BUBBLE[act] : '';
     a.bubble.dataset.kind = a.state === 'nunggu' ? 'nunggu' : act ?? '';
   };
@@ -218,8 +227,9 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
     hits,
     setStatus(role, s) {
       const a = list[role];
-      const changed = a.state !== s.state;
+      const changed = a.state !== s.state || (s.state === 'rapat' && a.seat !== (s.seat ?? 0));
       a.state = s.state;
+      a.seat = s.seat ?? 0;
       const act = s.state === 'idle' && a.plan && a.plan.activity !== 'desk' ? ` · ${ACTIVITY_LABEL[a.plan.activity as Activity]}` : '';
       a.label.textContent = `${STATE_EMOJI[s.state]} ${ROLE_INFO[role].name}${s.stale ? ' ⏳' : ''}`;
       a.label.title = s.task + act;
@@ -315,6 +325,13 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
           }
         }
         const arrived = a.route.length === 0;
+        if (a.state === 'rapat' && a.bubble.dataset.kind !== 'poof') {
+          // bubble 💬 gantian per kursi (isi obrolan nggak pernah ditampilin)
+          const n = ROLES.filter((r) => list[r].state === 'rapat').length;
+          const talking = arrived && n > 0 && Math.floor(t / TALK_TURN_S) % n === a.seat;
+          a.bubble.textContent = talking ? '💬' : '';
+          a.bubble.dataset.kind = talking ? 'ngobrol' : '';
+        }
         const act = a.state === 'idle' && a.plan && a.plan.activity !== 'desk' && arrived ? (a.plan.activity as Activity) : null;
         if (useArt && !a.skin && !a.model) {
           const tex = artTexture(role, artPoseOf(a.state, act, walking > 0, a.waveT !== null));
@@ -326,13 +343,13 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
           }
           if (tex && a.art) a.art.setTexture(tex);
           if (a.art) {
-            const pose: SkinPose = a.waveT !== null ? 'wave' : walking ? 'walk' : a.state === 'idle' ? 'idle' : a.state;
+            const pose: SkinPose = a.waveT !== null ? 'wave' : walking ? 'walk' : a.state === 'idle' ? 'idle' : skinState(a.state);
             a.art.setPose(pose, a.waveT ?? t, act);
             a.art.group.rotation.y = FACE_CAMERA - g.rotation.y;
           }
         }
         const ownPose: SkinPose =
-          a.waveT !== null ? 'wave' : walking ? 'walk' : a.state === 'idle' ? (arrived && a.target?.seated ? 'sit' : 'idle') : a.state;
+          a.waveT !== null ? 'wave' : walking ? 'walk' : a.state === 'idle' ? (arrived && a.target?.seated ? 'sit' : 'idle') : skinState(a.state);
         if (a.skin) {
           a.skin.setPose(ownPose, a.waveT ?? t, act);
           // sprite nggak ikut rotasi grup

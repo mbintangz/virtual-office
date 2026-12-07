@@ -240,7 +240,12 @@ export function nameSign(): THREE.CanvasTexture {
 
 /** Layar judul game buat TV rapat. */
 export function titleScreen(): THREE.CanvasTexture {
-  return canvasTex(256, 144, (g) => {
+  return canvasTex(256, 144, drawTitle);
+}
+
+/** Layar judul Dinosaur Rush (256×144). */
+export function drawTitle(g: CanvasRenderingContext2D) {
+  {
     const grd = g.createLinearGradient(0, 0, 0, 144);
     grd.addColorStop(0, '#8fd3ff');
     grd.addColorStop(1, '#6cc25a');
@@ -261,7 +266,45 @@ export function titleScreen(): THREE.CanvasTexture {
     g.strokeText('DINOSAUR RUSH', 128, 40);
     g.fillStyle = '#ffd23f';
     g.fillText('DINOSAUR RUSH', 128, 40);
-  });
+  }
+}
+
+/** Pecah teks jadi baris yang muat lebar `max` px (maks `lines` baris, sisanya "…"). */
+function wrap(g: CanvasRenderingContext2D, text: string, max: number, lines: number): string[] {
+  const out: string[] = [];
+  let cur = '';
+  for (const w of text.split(/\s+/)) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (g.measureText(next).width <= max || !cur) cur = next;
+    else {
+      out.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) out.push(cur);
+  if (out.length > lines) {
+    out.length = lines;
+    out[lines - 1] += '…';
+  }
+  return out;
+}
+
+/** TV ruang rapat: topik rapat aktif + peserta, atau layar judul kalau nggak ada rapat (256×144). */
+export function drawMeetingTv(g: CanvasRenderingContext2D, meeting: { topic: string; names: readonly string[] } | null) {
+  if (!meeting) return drawTitle(g);
+  g.fillStyle = '#1c2a3a';
+  g.fillRect(0, 0, 256, 144);
+  g.fillStyle = '#d98aa8';
+  g.fillRect(0, 0, 256, 26);
+  g.fillStyle = '#ffffff';
+  g.font = '800 15px system-ui, sans-serif';
+  g.textAlign = 'left';
+  g.fillText('🗣️ RAPAT', 10, 18);
+  g.font = '800 19px system-ui, sans-serif';
+  wrap(g, meeting.topic, 236, 3).forEach((l, i) => g.fillText(l, 10, 52 + i * 23));
+  g.fillStyle = '#9fb3c8';
+  g.font = '600 12px system-ui, sans-serif';
+  g.fillText(wrap(g, meeting.names.join(', '), 236, 1)[0], 10, 134);
 }
 
 /** Lingkaran cahaya di lantai (pengganti lampu beneran, murah). */

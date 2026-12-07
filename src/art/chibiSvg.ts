@@ -46,6 +46,7 @@ export const CHIBI_LOOKS: Record<RoleId, ChibiLook> = {
   urahara: { hair: '#d9c08a', eyes: '#7b8794', skin: '#eccaa8', accent: '#7a8f3a', style: 'beanie' },
   ulqiorra: { hair: '#2f4f57', eyes: '#2c4a7a', skin: '#ecc29e', accent: '#1f8f86', style: 'undercut' },
   inoue: { hair: '#7a4a2a', eyes: '#a06a3a', skin: '#f5d0b0', accent: '#f2c230', style: 'braid' },
+  byakuya: { hair: '#17181d', eyes: '#6f7486', skin: '#f2dcc8', accent: '#d98aa8', style: 'ponytail' },
 };
 
 const OL = '#2b2230';
@@ -347,6 +348,8 @@ function roleProp(role: RoleId, l: ChibiLook, x: number, y: number): string {
       return t(`<rect x="-16" y="-24" width="32" height="40" rx="4" fill="#2b2e36" stroke="${OL}" stroke-width="2.8"/><rect x="-12" y="-20" width="24" height="30" rx="2" fill="#1b2b2a"/><circle cx="-5" cy="-12" r="3" fill="#3ddc84"/><circle cx="4" cy="-12" r="3" fill="#3ddc84"/><path d="M-8,-3 h16 M-8,2 h12" stroke="#3ddc84" stroke-width="2"/>`);
     case 'inoue': // buku catatan
       return t(`<rect x="-15" y="-22" width="30" height="36" rx="3" fill="${l.accent}" stroke="${OL}" stroke-width="2.8"/><rect x="-11" y="-18" width="22" height="28" fill="#fffbe9"/><path d="M-7,-12 h14 M-7,-6 h14 M-7,0 h10" stroke="#c7b98a" stroke-width="1.6"/><path d="M-15,-22 v36" stroke="${shade(l.accent, -0.35)}" stroke-width="3"/>`);
+    case 'byakuya': // palet warna + kuas
+      return t(`<ellipse cx="0" cy="-4" rx="20" ry="15" fill="#e9d8bd" stroke="${OL}" stroke-width="2.8"/><circle cx="-9" cy="-9" r="3.5" fill="#e8453c"/><circle cx="0" cy="-12" r="3.5" fill="#4f8fd6"/><circle cx="9" cy="-8" r="3.5" fill="${l.accent}"/><circle cx="6" cy="2" r="3.5" fill="#3c9a3c"/><path d="M-16,12 l26,-30" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/>`);
   }
 }
 

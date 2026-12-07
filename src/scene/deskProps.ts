@@ -45,7 +45,7 @@ export function buildDesks(kit: Kit, parent: THREE.Object3D, rnd: () => number):
       xs.forEach((mx, i) => {
         const ry = n === 3 && i !== 1 ? (mx < 0 ? -1 : 1) * (20 * Math.PI) / 180 : 0;
         kit.at(mx, 0, 0.18, ry, () => {
-          kit.box(0.82, 0.5, 0.05, 0x23262d, 0, 1.13, 0);
+          kit.box(props.extras.includes('drawTablet') ? 1.25 : 0.82, 0.5, 0.05, 0x23262d, 0, 1.13, 0); // Byakuya: monitor kalibrasi lebar
           kit.box(0.08, 0.26, 0.08, 0x23262d, 0, 0.9, 0.02);
           kit.box(0.3, 0.02, 0.2, 0x23262d, 0, 0.79, 0.02);
           kit.box(0.08, 0.08, 0.005, [0xffe066, 0x8ce99a, 0xffa8a8][i % 3], 0.33, 1.3, 0.028); // sticky note di punggung
@@ -71,6 +71,21 @@ export function buildDesks(kit: Kit, parent: THREE.Object3D, rnd: () => number):
           for (let h = 0; h < sheets; h++) kit.box(0.3, 0.012, 0.22, h % 2 ? 0xffffff : 0xf3f0e6, px, 0.785 + h * 0.014, -0.32 + (rnd() - 0.5) * 0.06, (rnd() - 0.5) * 0.3);
         }
         kit.cyl(0.05, 0.05, 0.12, 0x5c6b8a, d.w / 2 - 0.45, 0.84, -0.3, 8); // gelas pulpen
+      }
+      if (props.extras.includes('drawTablet')) {
+        kit.box(0.42, 0.02, 0.28, 0x2b2e36, 0.55, 0.79, -0.22, -0.15); // tablet gambar
+        kit.box(0.34, 0.005, 0.2, 0x3a4150, 0.55, 0.802, -0.22, -0.15);
+        kit.box(0.012, 0.012, 0.2, 0xeeeeee, 0.82, 0.81, -0.2, 0.5); // stylus
+      }
+      if (props.extras.includes('paletteBoard')) {
+        // easel kecil + kartu palet warna di pojok meja (meja ini nggak nempel dinding), menghadap kamera
+        kit.at(-0.68, 0.78, 0.3, 0.25, () => {
+          kit.box(0.03, 0.5, 0.03, 0x7a5232, -0.16, 0.25, -0.04);
+          kit.box(0.03, 0.5, 0.03, 0x7a5232, 0.16, 0.25, -0.04);
+          kit.box(0.42, 0.34, 0.02, 0xf4f1ea, 0, 0.36, 0);
+          const sw = [0xd98aa8, 0x17181d, 0xf2f2f0, 0x7cc0e8, 0xe8453c, 0xf2c230, 0x3c9a3c, 0x6b4fa3, 0x1f8f86];
+          sw.forEach((c, k) => kit.box(0.1, 0.08, 0.01, c, -0.13 + (k % 3) * 0.13, 0.47 - Math.floor(k / 3) * 0.1, 0.015));
+        });
       }
       if (props.extras.includes('magnifier')) {
         kit.geo(new THREE.TorusGeometry(0.08, 0.018, 6, 14), 0xd4a017, new THREE.Matrix4().makeRotationX(-Math.PI / 2).setPosition(-0.55, 0.8, -0.3));

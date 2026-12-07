@@ -1,6 +1,6 @@
 # Protokol status Virtual Office
 
-Halaman: https://mbintangz.github.io/dinosaur_rush/office/ (tambah `?demo=1` buat lihat contoh tampilan).
+Halaman: https://mbintangz.github.io/virtual-office/ (tambah `?demo=1` buat lihat contoh tampilan). Script dan branch `office-status` ada di repo **mbintangz/virtual-office**.
 
 Status tiap agent disimpan di `status.json` pada branch **`office-status`** (branch khusus, nggak memicu deploy dan nggak ngotorin `development`). Halaman office dapat perubahannya lewat Firebase realtime (beberapa detik), atau kalau realtime mati, baca file ini dari GitHub tiap 30 detik (bisa telat ≤ 5 menit karena cache CDN). Panduan lengkap buat pembaca dashboard ada di [docs/VIRTUAL-OFFICE.md](../docs/VIRTUAL-OFFICE.md).
 
@@ -11,8 +11,11 @@ scripts/office-status.sh <role> <state> "<tugas singkat>"
 scripts/office-status.sh ichigo kerja "Bikin tombol pause"
 scripts/office-status.sh rukia nunggu "Nanya target FPS ke tangbin"
 scripts/office-status.sh ichigo idle ""
+# rapat: SEMUA peserta jalanin dengan topik yang sama persis
+scripts/office-status.sh byakuya rapat "Kontrak tekstur procedural dino"
+scripts/office-status.sh ichigo rapat "Kontrak tekstur procedural dino"
 ```
-- `role`: `aizen`, `rukia`, `ichigo`, `urahara`, `ulqiorra`, `inoue`.
+- `role`: `aizen`, `rukia`, `ichigo`, `urahara`, `ulqiorra`, `inoue`, `byakuya`.
 - Script ini menulis lewat `git push` ke `office-status` (izinnya bagian dari rencana virtual office yang di-merge tangbin di PR 4). Kalau ada agent lain yang nulis barengan, push-nya ditolak, lalu script otomatis ambil ulang dan coba lagi (maks 3x), jadi update nggak ada yang hilang.
 - Butuh `git` dan `node`. Nggak perlu token tambahan selain akses push repo yang udah dipakai sesi.
 
@@ -22,7 +25,14 @@ scripts/office-status.sh ichigo idle ""
 | Mulai kerjain task | `kerja` |
 | Lagi review / tes kerjaan orang lain | `review` |
 | Nunggu jawaban / keputusan tangbin | `nunggu` |
+| Ikut rapat (topik sama persis dengan peserta lain) | `rapat` |
 | Selesai, atau nggak ada yang dikerjain | `idle` |
+
+## Rapat
+- Kapan, siapa, format, dan notulen: lihat spec `docs/superpowers/specs/2026-12-07-rapat-dan-byakuya.md`.
+- Di halaman, peserta digabung berdasarkan **topik yang sama persis** (spasi di pinggir diabaikan, huruf besar/kecil beda = beda rapat). Peserta jalan ke ruang rapat (maks 6 kursi), TV nampilin topik, bubble 💬 gantian, panel kanan dapat kartu "🗣️ Rapat". Isi obrolan nggak pernah ditampilin.
+- Rapat < 2 orang tampil sebagai `kerja` biasa. Kalau ada 2 rapat barengan, cuma yang pesertanya paling banyak yang dapat ruang rapat.
+- Selesai rapat, tiap peserta balikin status masing-masing (`kerja`/`idle`/…).
 
 Status non-`idle` yang nggak berubah lebih dari 2 jam ditandai "⏳ mungkin basi", jadi update lagi kalau task-nya masih jalan lama.
 

@@ -8,6 +8,7 @@ export const GREETINGS: Record<RoleId, readonly [string, string, string]> = {
   urahara: ['Halo! Bug aman, gue jagain 🔍', 'Yo bro, udah gue tes semua!', 'Hai! Nemu bug? Lapor ke gue 😎'],
   ulqiorra: ['Hai. CI ijo, deploy lancar ✅', 'Halo bro, server aman.', 'Yo. Pipeline siap jalan 🚀'],
   inoue: ['Haii! Dokumentasinya udah rapi 📒', 'Halo bro! Mau baca panduan main?', 'Hai hai! Semangat ya hari ini ✨'],
+  byakuya: ['Hm. Paletnya udah gue kunci 🎨', 'Halo. Visual harus rapi, nggak ada kompromi.', 'Yo. Shader-nya lagi gue haluskan ✨'],
 };
 
 export const WAITING_GREETING = 'Bro, gue lagi nunggu jawaban lo nih 🙋';
