@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:39:47Z",
+  "updatedAt": "2026-12-07T15:50:47Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -13,9 +13,9 @@
       "since": "2026-12-07T15:23:32Z"
     },
     "ichigo": {
-      "state": "kerja",
-      "task": "S12 core 360",
-      "since": "2026-12-07T15:23:39Z"
+      "state": "review",
+      "task": "S12 core 360 PR 61",
+      "since": "2026-12-07T15:50:47Z"
     },
     "urahara": {
       "state": "idle",
