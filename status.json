@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:21:53Z",
+  "updatedAt": "2026-12-07T15:22:05Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -33,9 +33,9 @@
       "since": "2026-12-07T15:16:53Z"
     },
     "byakuya": {
-      "state": "nunggu",
-      "task": "Art book v0.3 + plan S12-15, nunggu sepakat",
-      "since": "2026-12-07T15:15:07Z"
+      "state": "kerja",
+      "task": "Efek luka + review kamera S12",
+      "since": "2026-12-07T15:22:05Z"
     }
   }
 }
