@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T20:04:53Z",
+  "updatedAt": "2026-12-07T20:05:34Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -14,8 +14,8 @@
     },
     "ichigo": {
       "state": "kerja",
-      "task": "S13 T1 area serangan per dino",
-      "since": "2026-12-07T16:01:04Z"
+      "task": "S13 T3 tutorial mode bebas",
+      "since": "2026-12-07T20:05:34Z"
     },
     "urahara": {
       "state": "idle",
