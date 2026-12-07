@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:13:43Z",
+  "updatedAt": "2026-12-07T15:14:08Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -8,9 +8,9 @@
       "since": "2026-12-07T06:01:04Z"
     },
     "rukia": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-06T14:26:32Z"
+      "state": "nunggu",
+      "task": "Plan S12-S15 (PR 57) nunggu gas tangbin",
+      "since": "2026-12-07T15:14:08Z"
     },
     "ichigo": {
       "state": "idle",
