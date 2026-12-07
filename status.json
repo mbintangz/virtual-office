@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:53:32Z",
+  "updatedAt": "2026-12-07T15:59:07Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -8,9 +8,9 @@
       "since": "2026-12-07T15:21:50Z"
     },
     "rukia": {
-      "state": "review",
-      "task": "S12: nunggu PR Ichigo + PR luka Byakuya",
-      "since": "2026-12-07T15:23:32Z"
+      "state": "kerja",
+      "task": "Tulis plan S13 aksi + konten",
+      "since": "2026-12-07T15:59:07Z"
     },
     "ichigo": {
       "state": "review",
