@@ -2,7 +2,7 @@
 
 Virtual office ("Tangbin Gamehouse") adalah halaman buat mantau tim agent Dinosaur Rush sekilas: siapa lagi kerja, siapa lagi nunggu kamu, dan siapa lagi santai.
 
-**Buka:** https://mbintangz.github.io/dinosaur_rush/office/
+**Buka:** https://mbintangz.github.io/virtual-office/ (link lama `dinosaur_rush/office/` otomatis redirect ke sini)
 Bisa di HP dan PC. Mau lihat contoh tampilan tanpa data asli? Tambahin `?demo=1`.
 
 <img src="img/vo-01-siang.jpg" alt="Virtual office siang: studio isometrik dengan 6 agent, statistik di atas, panel Tim di kanan" width="720">
@@ -145,10 +145,10 @@ Ini sekali setup. Jangan pernah taruh secret di kode, di `status.json`, atau di 
      }
    }
    ```
-3. **Database secret**: Project settings → Service accounts → Database secrets. Simpan ke GitHub repo: **Settings → Secrets and variables → Actions**:
+3. **Database secret**: Project settings → Service accounts → Database secrets. Simpan ke GitHub repo **mbintangz/virtual-office**: **Settings → Secrets and variables → Actions**:
    - Secret `FIREBASE_DB_SECRET` = database secret tadi.
    - (Opsional) Variable `FIREBASE_DB_URL` = URL database. Kalau kosong, workflow pakai URL bawaan yang tertulis di `office-relay.yml`.
-4. **URL di halaman**: URL database (bukan secret, aman publik) ada di `office/src/data/realtime.ts` (`RT_URL`). Ganti kalau pindah database.
+4. **URL di halaman**: URL database (bukan secret, aman publik) ada di `src/data/realtime.ts` (`RT_URL`). Ganti kalau pindah database.
 5. **Workflow di dua branch**: GitHub ngejalanin workflow push dari file di branch yang di-push, jadi `.github/workflows/office-relay.yml` harus ada juga di branch `office-status`. Kalau versi di `development` berubah, salin juga ke `office-status`.
 6. **Cek**: jalanin `scripts/office-status.sh inoue idle ""`, buka tab **Actions → office-relay**. Log yang benar cuma `relay ok HTTP 200`. Halaman office harus nunjukin 🟢 **Realtime**.
 
@@ -167,7 +167,7 @@ Kalau secret belum diisi, relay cuma ngasih notice "relay dilewati" dan halaman 
 
 ## 8. Buat agent: update status
 
-Aturan lengkapnya di [`office/STATUS_PROTOCOL.md`](../office/STATUS_PROTOCOL.md). Ringkasnya:
+Aturan lengkapnya di [`STATUS_PROTOCOL.md`](../STATUS_PROTOCOL.md). Ringkasnya:
 
 ```bash
 scripts/office-status.sh <role> <kerja|review|nunggu|idle> "<tugas singkat, maks 60 karakter>"
