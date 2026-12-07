@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:21:50Z",
+  "updatedAt": "2026-12-07T15:21:53Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -23,9 +23,9 @@
       "since": "2026-12-07T15:15:12Z"
     },
     "ulqiorra": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-07T15:14:57Z"
+      "state": "kerja",
+      "task": "Jaga status VO + CI sprint 12-15",
+      "since": "2026-12-07T15:21:53Z"
     },
     "inoue": {
       "state": "kerja",
