@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:14:11Z",
+  "updatedAt": "2026-12-07T15:14:32Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -28,9 +28,9 @@
       "since": "2026-12-07T15:13:43Z"
     },
     "inoue": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-06T14:25:57Z"
+      "state": "nunggu",
+      "task": "Nunggu tangbin: cara install WanGP (teaser)",
+      "since": "2026-12-07T15:14:32Z"
     },
     "byakuya": {
       "state": "nunggu",
