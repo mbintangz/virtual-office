@@ -46,6 +46,7 @@ export interface Agent {
   readonly role: RoleId;
   readonly chibi: Chibi;
   readonly label: HTMLDivElement;
+  readonly el: HTMLDivElement;
   readonly bubble: HTMLDivElement;
   readonly say: HTMLDivElement;
   state: AgentState;
@@ -127,6 +128,7 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
       role,
       chibi,
       label,
+      el,
       bubble,
       say,
       state: 'idle',
@@ -332,6 +334,8 @@ export function createAgents(scene: THREE.Scene, opts: { art?: boolean } = {}): 
           a.bubble.textContent = talking ? '💬' : '';
           a.bubble.dataset.kind = talking ? 'ngobrol' : '';
         }
+        // udah duduk rapat: nama disembunyiin (diganti 1 tag di atas meja), bubble 💬 tetap
+        a.el.classList.toggle('in-meeting', a.state === 'rapat' && arrived);
         const act = a.state === 'idle' && a.plan && a.plan.activity !== 'desk' && arrived ? (a.plan.activity as Activity) : null;
         if (useArt && !a.skin && !a.model) {
           const tex = artTexture(role, artPoseOf(a.state, act, walking > 0, a.waveT !== null));
