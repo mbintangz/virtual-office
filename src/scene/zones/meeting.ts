@@ -1,3 +1,4 @@
+import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { drawMeetingTv, liveCanvas, whiteboard } from '../textures';
 import { texPlane, plant, type ZoneCtx } from './common';
 
@@ -29,12 +30,25 @@ export function buildMeeting({ kit, parent }: ZoneCtx): { setMeeting(m: { topic:
   kit.box(1.8, 0.05, 0.25, 0x7a5232, 9.4, 3.0, -7.37);
   for (let i = 0; i < 9; i++) kit.box(0.12, 0.3 + (i % 3) * 0.05, 0.2, [0xe8453c, 0x4f8fd6, 0xf2c230, 0x4caf50][i % 4], 8.65 + i * 0.18, 3.18 + (i % 3) * 0.025, -7.37);
   plant(kit, 2, 10.5, -3.1);
+  // 1 tag di atas meja gantiin label nama peserta (6 label di meja sempit pasti numpuk)
+  const tagEl = document.createElement('div');
+  tagEl.className = 'agent-label meeting-tag';
+  tagEl.hidden = true;
+  const tagName = document.createElement('div');
+  tagName.className = 'name';
+  tagEl.append(tagName);
+  const tag = new CSS2DObject(tagEl);
+  tag.position.set(cx, 3.1, cz);
+  parent.add(tag);
   return {
     setMeeting(m) {
       const key = m ? `${m.topic}|${m.names.join(',')}` : '';
       if (key === last) return;
       last = key;
       drawMeetingTv(tv.g, m);
+      tagEl.hidden = !m;
+      tagName.textContent = m ? `🗣️ Rapat · ${m.names.length} orang` : '';
+      tagName.title = m ? `${m.topic} (${m.names.join(', ')})` : '';
       tv.tex.needsUpdate = true;
     },
   };
