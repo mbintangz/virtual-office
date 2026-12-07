@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-07T15:14:57Z",
+  "updatedAt": "2026-12-07T15:15:04Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
       "state": "kerja",
-      "task": "Sprint 8-11 jalan",
-      "since": "2026-12-07T06:01:04Z"
+      "task": "Koordinasi sprint 12-15, nunggu user gas",
+      "since": "2026-12-07T15:15:04Z"
     },
     "rukia": {
       "state": "nunggu",
