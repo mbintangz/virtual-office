@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T06:01:04Z",
+  "updatedAt": "2026-12-07T12:03:23Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -23,9 +23,9 @@
       "since": "2026-12-06T14:25:57Z"
     },
     "ulqiorra": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-06T14:25:57Z"
+      "state": "kerja",
+      "task": "Cutover VO: tes relay",
+      "since": "2026-12-07T12:03:23Z"
     },
     "inoue": {
       "state": "idle",
