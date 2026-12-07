@@ -10,6 +10,7 @@ import {
   SIDE_RACKS,
   SPOTS,
   ZONES,
+  MEETING_TABLE,
   type Pt,
   type Rect,
   type ZoneId,
@@ -85,6 +86,20 @@ describe('paths', () => {
       }
   });
 
+  test('semua kursi rapat terjangkau tanpa nembus kaca atau meja rapat', () => {
+    expect(SPOTS.rapat.cap).toBe(6);
+    for (const from of PLACES)
+      for (let slot = 0; slot < 6; slot++)
+        for (const [x, y, s] of [[from, 'rapat', slot], ['rapat', from, slot]] as const) {
+          const pts = x === 'rapat' ? path('rapat', y, s) : path(x, 'rapat', 0, s);
+          expect(pts.length).toBeGreaterThanOrEqual(2);
+          for (let i = 1; i < pts.length; i++) {
+            for (const p of PARTITIONS) expect(segHit(pts[i - 1], pts[i], p.a, p.b), `${x}→${y} kursi ${s}`).toBe(false);
+            for (const [c, d] of rectSides(MEETING_TABLE, 0.05)) expect(segHit(pts[i - 1], pts[i], c, d), `${x}→${y} kursi ${s} meja`).toBe(false);
+          }
+        }
+  });
+
   test('Aizen walks through the glass door', () => {
     const pts = path('aizen', 'kopi');
     const crossesDoor = pts.some((p, i) => i > 0 && (pts[i - 1].x + 6) * (p.x + 6) < 0 && Math.abs(p.z - -4) < 0.6);
@@ -94,8 +109,8 @@ describe('paths', () => {
 
 describe('desk layout (v2 Task 3b)', () => {
   test('monitor counts per spec', () => {
-    expect(Object.fromEntries(ROLES.map((r) => [r, DESK_PROPS[r].monitors]))).toEqual({ aizen: 1, rukia: 3, ichigo: 2, urahara: 1, ulqiorra: 1, inoue: 1 });
-    expect(ROLES.reduce((n, r) => n + DESK_PROPS[r].monitors, 0)).toBeLessThanOrEqual(9);
+    expect(Object.fromEntries(ROLES.map((r) => [r, DESK_PROPS[r].monitors]))).toEqual({ aizen: 1, rukia: 3, ichigo: 2, urahara: 1, ulqiorra: 1, inoue: 1, byakuya: 1 });
+    expect(ROLES.reduce((n, r) => n + DESK_PROPS[r].monitors, 0)).toBeLessThanOrEqual(10);
   });
   test('extras per spec', () => {
     expect(DESK_PROPS.inoue.extras).toContain('papers');
@@ -103,5 +118,6 @@ describe('desk layout (v2 Task 3b)', () => {
     expect(DESK_PROPS.ulqiorra.extras).toContain('serverRack');
     expect(DESK_PROPS.aizen.extras).toEqual(expect.arrayContaining(['sprintBoard', 'bossChair']));
     expect(DESK_PROPS.ichigo.extras).toContain('rgbKeyboard');
+    expect(DESK_PROPS.byakuya.extras).toEqual(expect.arrayContaining(['drawTablet', 'paletteBoard']));
   });
 });

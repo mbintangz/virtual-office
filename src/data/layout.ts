@@ -52,7 +52,7 @@ export const PARTITIONS: readonly Segment[] = [
 ];
 
 // ---- meja (v2 Task 3b) ----
-export type DeskExtra = 'papers' | 'magnifier' | 'deviceRack' | 'serverRack' | 'rgbKeyboard' | 'sprintBoard' | 'bossChair';
+export type DeskExtra = 'papers' | 'magnifier' | 'deviceRack' | 'serverRack' | 'rgbKeyboard' | 'sprintBoard' | 'bossChair' | 'drawTablet' | 'paletteBoard';
 
 export const DESK_PROPS: Record<RoleId, { monitors: 1 | 2 | 3; extras: readonly DeskExtra[] }> = {
   aizen: { monitors: 1, extras: ['sprintBoard', 'bossChair'] },
@@ -61,6 +61,8 @@ export const DESK_PROPS: Record<RoleId, { monitors: 1 | 2 | 3; extras: readonly 
   urahara: { monitors: 1, extras: ['magnifier', 'deviceRack'] },
   ulqiorra: { monitors: 1, extras: ['serverRack'] },
   inoue: { monitors: 1, extras: ['papers'] },
+  // monitor kalibrasi lebar (1 monitor lebar) + tablet gambar + papan palet warna
+  byakuya: { monitors: 1, extras: ['drawTablet', 'paletteBoard'] },
 };
 
 /** Pusat meja + lebar. Kursi di sisi -z (agent duduk menghadap kamera). */
@@ -71,6 +73,7 @@ export const DESKS: Record<RoleId, { x: number; z: number; w: number; d: number 
   inoue: { x: 2.4, z: -2.6, w: 1.9, d: 0.95 },
   ulqiorra: { x: -3.6, z: 1.2, w: 1.9, d: 0.95 },
   urahara: { x: -0.2, z: 1.2, w: 1.9, d: 0.95 },
+  byakuya: { x: 2.5, z: 1.2, w: 2.0, d: 0.95 },
 };
 export const CHAIR_OFFSET = 0.85;
 /** Rak samping meja (server Ulqiorra di kiri, rak HP Urahara di kanan). */
@@ -99,6 +102,14 @@ export const SPOTS: Record<IdleSpot, SpotDef> = {
   kopi: { x: -9.4, z: 2.6, zone: 'pantry', cap: 2, slots: [{ x: -9.6, z: 2.3, ry: -Math.PI / 2, seated: false }, { x: -9.6, z: 3.2, ry: -Math.PI / 2, seated: false }] },
   pantry: { x: -8.3, z: 4.6, zone: 'pantry', cap: 2, slots: [{ x: -8.9, z: 5.2, ry: Math.PI / 2, seated: true }, { x: -7.7, z: 5.2, ry: -Math.PI / 2, seated: true }] },
   jendela: { x: -4.2, z: -6.6, zone: 'work', cap: 2, slots: [{ x: -4.7, z: -6.6, ry: Math.PI, seated: false }, { x: -3.7, z: -6.6, ry: Math.PI, seated: false }] },
+  // meja rapat (cx 7.5, cz -5.4): baris belakang dulu (menghadap kamera), lalu baris depan
+  rapat: {
+    x: 7.5,
+    z: -5.4,
+    zone: 'meeting',
+    cap: 6,
+    slots: [-1.1, 0, 1.1].flatMap((dx) => [{ x: 7.5 + dx, z: -6.3, ry: 0, seated: true }]).concat([-1.1, 0, 1.1].map((dx) => ({ x: 7.5 + dx, z: -4.5, ry: Math.PI, seated: true }))),
+  },
   tengah: { x: 7.4, z: -4.8, zone: 'meeting', cap: 2, slots: [{ x: 6.8, z: -3.6, ry: Math.PI / 2, seated: false }, { x: 7.9, z: -3.6, ry: -Math.PI / 2, seated: false }] },
 };
 
@@ -130,6 +141,7 @@ const rowExtra: Record<number, { id: NodeId; x: number }[]> = {
     { id: 'server', x: -7.5 },
     { id: 'via:ulqiorra', x: DESKS.ulqiorra.x },
     { id: 'via:urahara', x: DESKS.urahara.x },
+    { id: 'via:byakuya', x: DESKS.byakuya.x },
     { id: 'lounge:a', x: 5.2 },
   ],
   2: [
@@ -170,6 +182,7 @@ const VIA: Record<IdleSpot | RoleId, NodeId> = {
   kopi: 'pantry',
   pantry: 'pantry',
   tengah: 'via:tengah',
+  rapat: 'via:tengah',
   game: 'lounge:a',
   sofa: 'lounge:b',
   rak: 'lounge:b',
@@ -179,6 +192,7 @@ const VIA: Record<IdleSpot | RoleId, NodeId> = {
   inoue: 'via:inoue',
   ulqiorra: 'via:ulqiorra',
   urahara: 'via:urahara',
+  byakuya: 'via:byakuya',
 };
 
 export type Place = IdleSpot | RoleId;
@@ -220,9 +234,19 @@ function shortest(from: NodeId, to: NodeId): NodeId[] {
 export function path(from: Place, to: Place, fromSlot = 0, toSlot = 0): Pt[] {
   const a = placePos(from, fromSlot);
   const b = placePos(to, toSlot);
-  if (from === to) return [a, b];
+  if (from === to) return from === 'rapat' && fromSlot !== toSlot ? [a, ...meetingApproach(fromSlot).reverse(), ...meetingApproach(toSlot), b] : [a, b];
   const mid = shortest(VIA[from], VIA[to]).map((id) => NODES.get(id)!);
-  return [a, ...mid, b];
+  const out = from === 'rapat' ? meetingApproach(fromSlot).reverse() : [];
+  const inn = to === 'rapat' ? meetingApproach(toSlot) : [];
+  return [a, ...out, ...mid, ...inn, b];
+}
+
+/** Meja rapat (buat jalur + tes). */
+export const MEETING_TABLE: Rect = { x: 7.5 - 1.7, z: -5.4 - 0.6, w: 3.4, d: 1.2 };
+/** Muter lewat ujung kiri meja (baris belakang) atau lewat depan (baris depan), biar nggak nembus meja. */
+function meetingApproach(slot: number): Pt[] {
+  const s = SPOTS.rapat.slots[Math.min(slot, SPOTS.rapat.slots.length - 1)];
+  return s.z < -5.4 ? [{ x: 5.5, z: -3.9 }, { x: 5.5, z: s.z }] : [{ x: s.x, z: -3.9 }];
 }
 
 /** Buat tes / debug: semua sisi graf. */

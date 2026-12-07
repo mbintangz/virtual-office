@@ -12,7 +12,7 @@ import { createKit, type Kit } from './kit';
  * dipakai (lihat "Batasan IP" di spec v2): nggak ada tanduk/garis air mata, helai rambut di pipi, topi belang,
  * tongkat, jepit bunga, pedang besar.
  */
-type HairStyle = 'tufts' | 'long' | 'neat' | 'sidepart' | 'bob' | 'hat';
+type HairStyle = 'tufts' | 'long' | 'neat' | 'sidepart' | 'bob' | 'hat' | 'straight';
 type TopKind = 'kimono' | 'coat' | 'blouse' | 'highcollar';
 type BottomKind = 'hakama' | 'skirt' | 'pants';
 interface Look {
@@ -47,6 +47,8 @@ export const LOOKS: Record<RoleId, Look> = {
   ulqiorra: { hair: 0x1a1b20, eyes: 0x3aa66a, skin: 0xf3e6dc, style: 'neat', top: 'highcollar', main: WHITE, inner: 0xc9ccd2, belt: 0xc9ccd2, bottom: 'pants', legs: WHITE, shoes: 0x2b2e36 },
   // rambut oranye panjang sepinggang belah tengah, blus putih + rok panjang abu-abu
   inoue: { hair: 0xeb8a3c, eyes: 0x8a6a4a, skin: 0xf5d0b0, style: 'long', top: 'blouse', main: 0xf7f7f5, inner: 0xe4e4e8, belt: 0x8a8f98, bottom: 'skirt', legs: 0x8a8f98, shoes: 0x6b4a3a },
+  // rambut hitam lurus sebahu + jepit putih, kimono hitam + mantel putih tanpa lengan, syal pucat, hakama hitam
+  byakuya: { hair: 0x17181d, eyes: 0x6f7486, skin: 0xf2dcc8, style: 'straight', top: 'kimono', main: BLACK, inner: WHITE, belt: 0x2b2e36, bottom: 'hakama', legs: BLACK, shoes: WHITE },
 };
 
 const HEAD_Y = 1.2;
@@ -187,6 +189,17 @@ function hair(k: Kit, look: Look, accent: number) {
       k.ball(0.07, h, -0.44, -0.33, 0.02, 0.8, 0.5, 1.4);
       k.ball(0.07, h, 0.44, -0.33, 0.02, 0.8, 0.5, 1.4);
       break;
+    case 'straight': // hitam lurus sebahu, poni tipis membingkai muka + jepit putih kecil
+      cap();
+      shell(k, h, r * 1.11, Math.PI * 0.78);
+      k.ball(0.16, h, -0.17, 0.3, 0.3, 1.3, 0.5, 0.65);
+      k.ball(0.14, h, 0.19, 0.31, 0.29, 1.2, 0.5, 0.6);
+      k.ball(0.08, h, -0.4, -0.22, 0.16, 0.6, 2.0, 0.7);
+      k.ball(0.08, h, 0.4, -0.22, 0.16, 0.6, 2.0, 0.7);
+      k.geo(new THREE.CapsuleGeometry(0.26, 0.2, 6, 12), h, new THREE.Matrix4().compose(
+        new THREE.Vector3(0, -0.4, -0.3), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.1), new THREE.Vector3(1.2, 1, 0.42)));
+      for (const [y, z] of [[0.34, 0.16], [0.4, 0.0], [0.38, -0.16]]) k.box(0.05, 0.12, 0.05, WHITE, -0.32, y, z);
+      break;
     case 'hat': { // topi bundar hijau bintik putih + rambut pasir di samping/belakang
       shell(k, h, r * 1.08, Math.PI * 0.66, 0, Math.PI * 0.3);
       const green = 0x3f7d4a;
@@ -235,6 +248,11 @@ function accessory(k: Kit, role: RoleId, accent: number) {
       k.geo(new THREE.TorusGeometry(0.22, 0.025, 6, 18, Math.PI), 0x2b2e36, new THREE.Matrix4().makeRotationX(Math.PI / 2 + 0.3).setPosition(0, 0.86, 0.02));
       k.ball(0.08, accent, -0.22, 0.84, 0.04, 0.6, 1, 1);
       k.ball(0.08, accent, 0.22, 0.84, 0.04, 0.6, 1, 1);
+      break;
+    case 'byakuya': // mantel putih tanpa lengan (terbuka di depan) + syal pucat
+      k.geo(new THREE.CylinderGeometry(0.3, 0.36, 0.62, 18, 1, false, Math.PI * 0.32, Math.PI * 1.36), WHITE, new THREE.Matrix4().makeTranslation(0, 0.46, 0));
+      k.geo(new THREE.TorusGeometry(0.2, 0.06, 8, 20), 0xe9e6ef, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(0, 0.85, 0.01));
+      k.box(0.09, 0.26, 0.04, 0xe9e6ef, 0.12, 0.7, 0.24);
       break;
     case 'inoue': // pita kuning di kerah
       k.ball(0.06, accent, -0.07, 0.8, 0.22, 1.2, 0.8, 0.6);
@@ -316,6 +334,11 @@ function roleProp(k: Kit, role: RoleId, accent: number) {
       k.box(0.26, 0.34, 0.03, 0xeeeeee, 0, 0, 0);
       k.box(0.22, 0.28, 0.01, 0x18323a, 0, 0, 0.02);
       k.ball(0.035, 0x3ddc84, 0, 0.06, 0.03);
+      break;
+    case 'byakuya': // palet warna + kuas
+      k.cyl(0.17, 0.17, 0.025, 0xe9d8bd, 0, 0, 0, 16);
+      for (const [x, z, c] of [[-0.08, -0.06, 0xe8453c], [0.02, -0.1, 0x4f8fd6], [0.09, -0.03, accent], [0.06, 0.07, 0x3c9a3c]] as const) k.ball(0.03, c, x, 0.02, z, 1, 0.4, 1);
+      k.geo(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 6), 0x7a4a2a, new THREE.Matrix4().makeRotationZ(0.8).setPosition(-0.05, 0.08, 0.1));
       break;
     case 'inoue':
       k.box(0.26, 0.32, 0.06, accent, 0, 0, 0);

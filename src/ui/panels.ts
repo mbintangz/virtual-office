@@ -2,7 +2,7 @@ import { ACTIVITY_LABEL, type Activity, type AgentPlan } from '../data/idle';
 import { ROLE_INFO, ROLES, type AgentState, type OfficeView, type RoleId } from '../data/types';
 import type { PollMeta } from '../data/github';
 
-const STATE_LABEL: Record<AgentState, string> = { kerja: 'Kerja', review: 'Review', nunggu: 'Nunggu kamu', idle: 'Santai' };
+const STATE_LABEL: Record<AgentState, string> = { kerja: 'Kerja', review: 'Review', nunggu: 'Nunggu kamu', idle: 'Santai', rapat: '🗣️ Rapat' };
 const CI_LABEL = { success: '✅ Hijau', failure: '❌ Merah', pending: '🟡 Jalan', unknown: '– ' } as const;
 
 const timeFmt = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -40,7 +40,7 @@ export function createPanels(stats: HTMLElement, panel: HTMLElement): Panels {
     render(v, meta, now, extra = {}) {
       const sp = v.sprintProgress;
       stats.innerHTML = `
-        <div class="stat"><b>${v.activeCount}/6</b><span>Aktif</span></div>
+        <div class="stat"><b>${v.activeCount}/${ROLES.length}</b><span>Aktif</span></div>
         <div class="stat"><b>${sp ? `${sp.done}/${sp.total}` : '–'}</b><span>Sprint</span></div>
         <div class="stat"><b>${v.openPrs ?? '–'}</b><span>PR open</span></div>
         <div class="stat"><b>${CI_LABEL[v.ci]}</b><span>CI dev</span></div>`;
@@ -65,7 +65,11 @@ export function createPanels(stats: HTMLElement, panel: HTMLElement): Panels {
       const journal = v.journal.length
         ? v.journal.map((j) => `<li><time>${wibTime(new Date(j.at))}</time> <b>${esc(j.who)}</b> ${esc(j.text)}</li>`).join('')
         : '<li class="empty">Belum ada aktivitas.</li>';
-      panel.innerHTML = `${delayed}${banner}
+      const m = v.meeting;
+      const meeting = m
+        ? `<div class="meeting">🗣️ <b>Rapat:</b> ${esc(m.topic)} <small>(${m.roles.map((r) => ROLE_INFO[r].name).join(', ')})</small></div>`
+        : '';
+      panel.innerHTML = `${delayed}${banner}${meeting}
         <h2>Tim</h2><ul class="agents">${cards}</ul>
         <h2>Jurnal</h2><ul class="journal">${journal}</ul>`;
     },

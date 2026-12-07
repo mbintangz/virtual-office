@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { AgentPlan } from '../data/idle';
-import { ROLES, type CiState, type OfficeView, type RoleId } from '../data/types';
+import { ROLE_INFO, ROLES, type CiState, type OfficeView, type RoleId } from '../data/types';
 import { createAgents, type Agents } from './agents';
 import { createAmbient } from './ambient';
 import { createInteract } from './interact';
@@ -134,6 +134,7 @@ export function createOffice(container: HTMLElement, canvas: HTMLCanvasElement, 
         studio.desks.setScreens(role, s.state === 'kerja' || s.state === 'review');
       }
       ulqState = v.agents.ulqiorra.state;
+      studio.meeting.setMeeting(v.meeting && { topic: v.meeting.topic, names: v.meeting.roles.map((r) => ROLE_INFO[r].name) });
     },
     setPlans(p) {
       agents.setPlans(p);

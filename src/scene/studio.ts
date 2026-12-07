@@ -27,6 +27,8 @@ export interface Studio {
   readonly steamAt: THREE.Vector3;
   /** Bohlam yang nyala kuning pas malam (kap lampu meja + gantung pantry, string lights). */
   readonly nightGlow: Dots[];
+  /** TV ruang rapat: topik rapat aktif (null = layar judul). */
+  readonly meeting: ReturnType<typeof buildMeeting>;
 }
 
 /** Ruangan studio 22×15 (spec v3): cangkang, zona, meja. Barang statis digabung per warna. */
@@ -113,7 +115,7 @@ export function buildStudio(scene: THREE.Scene): Studio {
 
   const desks = buildDesks(kit, root, rnd);
   const { mascotSpot } = buildLobby(ctx);
-  buildMeeting(ctx);
+  const meeting = buildMeeting(ctx);
   const lounge = buildLounge(ctx);
   const { steamAt, pendantAt } = buildPantry(ctx);
   desks.bulbs.setScale(desks.bulbs.add(pendantAt.x, pendantAt.y, pendantAt.z, 0xdddddd), 2);
@@ -130,6 +132,7 @@ export function buildStudio(scene: THREE.Scene): Studio {
     serverLeds,
     windows,
     clock,
+    meeting,
     glass,
     mascotSpot,
     steamAt,

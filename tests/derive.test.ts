@@ -13,7 +13,7 @@ test('missing status -> all idle + banner', () => {
 test('malformed JSON -> idle + banner, no throw', () => {
   const v = deriveView({ ...base, status: '{oops' }, now);
   expect(v.banner).toBe('status rusak');
-  expect(Object.keys(v.agents)).toHaveLength(6);
+  expect(Object.keys(v.agents)).toHaveLength(7);
 });
 
 test('JSON with wrong shape -> status rusak', () => {
@@ -31,7 +31,7 @@ test('unknown role ignored, unknown state -> idle', () => {
   });
   const v = deriveView({ ...base, status: raw }, now);
   expect(v.agents.ichigo.state).toBe('idle');
-  expect(Object.keys(v.agents)).toHaveLength(6);
+  expect(Object.keys(v.agents)).toHaveLength(7);
   expect(v.banner).toBeNull();
 });
 
@@ -94,4 +94,21 @@ test('status changes appear in the journal', () => {
   const raw = JSON.stringify({ updatedAt: '', agents: { urahara: { state: 'review', task: 'Tes Sprint 1', since: '2026-12-06T13:45:00Z' } } });
   const v = deriveView({ ...base, status: raw }, now);
   expect(v.journal[0]).toMatchObject({ who: 'Urahara', kind: 'status', text: 'review: Tes Sprint 1' });
+});
+
+test('rapat: topik sama ≥ 2 orang dapat kursi + rapat aktif; sendirian jadi kerja', () => {
+  const raw = JSON.stringify({
+    updatedAt: now.toISOString(),
+    agents: {
+      byakuya: { state: 'rapat', task: 'Kontrak tekstur', since: now.toISOString() },
+      ichigo: { state: 'rapat', task: 'Kontrak tekstur', since: now.toISOString() },
+      aizen: { state: 'rapat', task: 'Sendirian', since: now.toISOString() },
+    },
+  });
+  const v = deriveView({ ...base, status: raw }, now);
+  expect(v.meeting).toEqual({ topic: 'Kontrak tekstur', roles: ['ichigo', 'byakuya'] });
+  expect(v.agents.ichigo).toMatchObject({ state: 'rapat', seat: 0 });
+  expect(v.agents.byakuya).toMatchObject({ state: 'rapat', seat: 1 });
+  expect(v.agents.aizen.state).toBe('kerja');
+  expect(v.journal.some((j) => j.text === '🗣️ rapat: Kontrak tekstur')).toBe(true);
 });

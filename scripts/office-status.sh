@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Update status satu agent di virtual office (branch `office-status`, file status.json).
-# Pakai: scripts/office-status.sh <role> <kerja|review|nunggu|idle> "<tugas, maks 60 karakter>"
+# Pakai: scripts/office-status.sh <role> <kerja|review|nunggu|idle|rapat> "<tugas / topik rapat, maks 60 karakter>"
+# Rapat: semua peserta pakai topik yang SAMA PERSIS, contoh: ... byakuya rapat "Kontrak tekstur procedural dino"
 # Opsional: OFFICE_PLAN=docs/.../plan.md untuk mengganti activePlan sekalian.
 # Ditulis lewat git push (bukan contents API), aman dipakai bareng: kalau push ditolak
 # karena ada agent lain yang barusan nulis, ambil ulang lalu coba lagi (maks 3x).
 set -euo pipefail
 
-ROLES="aizen rukia ichigo urahara ulqiorra inoue"
-STATES="kerja review nunggu idle"
+ROLES="aizen rukia ichigo urahara ulqiorra inoue byakuya"
+STATES="kerja review nunggu idle rapat"
 BRANCH="office-status"
 
-usage() { echo "Pakai: $0 <role> <kerja|review|nunggu|idle> \"<tugas>\"" >&2; echo "role: $ROLES" >&2; exit 1; }
+usage() { echo "Pakai: $0 <role> <kerja|review|nunggu|idle|rapat> \"<tugas / topik rapat>\"" >&2; echo "role: $ROLES" >&2; exit 1; }
 
 [ $# -ge 2 ] || usage
 ROLE="$1"; STATE="$2"; TASK="${3:-}"
@@ -21,6 +22,7 @@ if [ -n "${OFFICE_PLAN:-}" ] && ! [[ "$OFFICE_PLAN" =~ ^[A-Za-z0-9_./-]+\.md$ &&
 fi
 # satu baris, maks 60 karakter (file ini publik: jangan isi rahasia / info pribadi)
 TASK="$(printf '%s' "$TASK" | tr '\r\n\t' '   ' | cut -c1-60)"
+if [ "$STATE" = rapat ] && [ -z "${TASK// /}" ]; then echo "Status rapat butuh topik (sama persis buat semua peserta)" >&2; exit 1; fi
 
 REMOTE="${OFFICE_REMOTE:-$(git -C "$(dirname "$0")/.." remote get-url origin)}"
 WORK="$(mktemp -d)"

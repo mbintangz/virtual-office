@@ -12,6 +12,7 @@ export function artPoseOf(state: AgentState, act: Activity | null, walking: bool
   if (waving) return 'wave';
   if (walking) return 'walk';
   if (act) return act;
+  if (state === 'rapat') return 'ngobrol';
   return state === 'kerja' || state === 'review' || state === 'nunggu' ? state : 'idle';
 }
 

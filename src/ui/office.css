@@ -21,6 +21,9 @@ main { display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
 .banner { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: #e7f1ff; color: #1d4f91; font-size: 13px; }
 .banner.warn { background: #fff1dc; color: #8a4b00; }
 .night .banner { background: #23305a; color: #c9dbff; }
+.meeting { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: #fbe3ec; color: #8f2f55; font-size: 13px; border-left: 4px solid #d98aa8; }
+.meeting small { opacity: 0.8; }
+.night .meeting { background: #4a2436; color: #ffd6e6; }
 .agents, .journal { list-style: none; margin: 0; padding: 0; }
 .agent { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; display: grid; gap: 3px; }
 .agent .who { display: flex; align-items: baseline; gap: 6px; }
@@ -29,6 +32,7 @@ main { display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
 .agent.kerja .pill { background: #dcf5e3; color: #1e6b37; }
 .agent.review .pill { background: #e3ecff; color: #234a9b; }
 .agent.nunggu .pill { background: #ffe3d6; color: #a23a0b; font-weight: 700; }
+.agent.rapat .pill { background: #fbe3ec; color: #8f2f55; }
 .agent .stale { font-size: 12px; margin-left: 6px; color: #b26a00; }
 .agent .task { font-size: 13px; }
 .agent .since { font-size: 11px; color: var(--muted); }
