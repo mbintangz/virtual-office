@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T20:07:59Z",
+  "updatedAt": "2026-12-07T20:10:49Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -28,9 +28,9 @@
       "since": "2026-12-07T15:21:53Z"
     },
     "inoue": {
-      "state": "nunggu",
-      "task": "WanGP kepasang, nunggu sesi PC lanjut render",
-      "since": "2026-12-07T20:01:50Z"
+      "state": "kerja",
+      "task": "Render teaser WanGP (3 klip + gabung)",
+      "since": "2026-12-07T20:10:49Z"
     },
     "byakuya": {
       "state": "nunggu",
