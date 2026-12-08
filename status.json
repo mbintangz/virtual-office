@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:35:22Z",
+  "updatedAt": "2026-12-08T05:35:30Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -13,9 +13,9 @@
       "since": "2026-12-08T05:35:22Z"
     },
     "ichigo": {
-      "state": "kerja",
-      "task": "Fix 4 mismatch docs (Inoue)",
-      "since": "2026-12-08T05:30:53Z"
+      "state": "nunggu",
+      "task": "PR 70 merged, nunggu plan S15",
+      "since": "2026-12-08T05:35:30Z"
     },
     "urahara": {
       "state": "idle",
