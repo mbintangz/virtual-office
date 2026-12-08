@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:31:00Z",
+  "updatedAt": "2026-12-08T10:40:18Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -29,8 +29,8 @@
     },
     "inoue": {
       "state": "kerja",
-      "task": "Docs S15 + klip air, koin, bayangan",
-      "since": "2026-12-08T10:31:00Z"
+      "task": "PR 75 docs S15; render klip air/koin/bayangan",
+      "since": "2026-12-08T10:40:18Z"
     },
     "byakuya": {
       "state": "idle",
