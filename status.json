@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:30:50Z",
+  "updatedAt": "2026-12-08T10:30:52Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -33,9 +33,9 @@
       "since": "2026-12-08T05:26:33Z"
     },
     "byakuya": {
-      "state": "nunggu",
-      "task": "PR 74 ACC, tunggu PR S15 berikut",
-      "since": "2026-12-08T10:29:04Z"
+      "state": "idle",
+      "task": "S12-S15 selesai, tunggu fase berikut",
+      "since": "2026-12-08T10:30:52Z"
     }
   }
 }
