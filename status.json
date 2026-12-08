@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:03:07Z",
+  "updatedAt": "2026-12-08T05:08:56Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -13,9 +13,9 @@
       "since": "2026-12-07T20:04:53Z"
     },
     "ichigo": {
-      "state": "kerja",
-      "task": "S13 T5 mode bebas default + revisi luka",
-      "since": "2026-12-08T05:02:02Z"
+      "state": "review",
+      "task": "PR 66 S13 T5 nunggu review",
+      "since": "2026-12-08T05:08:56Z"
     },
     "urahara": {
       "state": "idle",
