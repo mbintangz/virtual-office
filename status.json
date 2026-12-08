@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:35:51Z",
+  "updatedAt": "2026-12-08T05:43:42Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -33,9 +33,9 @@
       "since": "2026-12-08T05:26:33Z"
     },
     "byakuya": {
-      "state": "kerja",
-      "task": "S15 Task 6: debu lit + polish visual",
-      "since": "2026-12-08T05:35:51Z"
+      "state": "review",
+      "task": "PR 71 Task 6 debu lit + polish",
+      "since": "2026-12-08T05:43:42Z"
     }
   }
 }
