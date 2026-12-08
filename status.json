@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:43:42Z",
+  "updatedAt": "2026-12-08T05:46:33Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -33,9 +33,9 @@
       "since": "2026-12-08T05:26:33Z"
     },
     "byakuya": {
-      "state": "review",
-      "task": "PR 71 Task 6 debu lit + polish",
-      "since": "2026-12-08T05:43:42Z"
+      "state": "nunggu",
+      "task": "Nunggu PR S15 Ichigo buat review visual",
+      "since": "2026-12-08T05:46:33Z"
     }
   }
 }
