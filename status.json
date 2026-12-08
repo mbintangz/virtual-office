@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:06:43Z",
+  "updatedAt": "2026-12-08T10:09:10Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -13,9 +13,9 @@
       "since": "2026-12-08T05:35:22Z"
     },
     "ichigo": {
-      "state": "kerja",
-      "task": "S15 T3 VFX koin",
-      "since": "2026-12-08T06:06:43Z"
+      "state": "review",
+      "task": "S15 PR 73 koin, nunggu review",
+      "since": "2026-12-08T10:09:10Z"
     },
     "urahara": {
       "state": "idle",
