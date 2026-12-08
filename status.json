@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:09:10Z",
+  "updatedAt": "2026-12-08T10:21:17Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -14,8 +14,8 @@
     },
     "ichigo": {
       "state": "review",
-      "task": "S15 PR 73 koin, nunggu review",
-      "since": "2026-12-08T10:09:10Z"
+      "task": "S15 T4+5 PR 74 (bayangan + auto-tier)",
+      "since": "2026-12-08T10:21:17Z"
     },
     "urahara": {
       "state": "idle",
