@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:24:09Z",
+  "updatedAt": "2026-12-08T05:24:24Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -28,9 +28,9 @@
       "since": "2026-12-07T15:21:53Z"
     },
     "inoue": {
-      "state": "kerja",
-      "task": "Docs S13: CARA-MAIN + README (PR 64/66)",
-      "since": "2026-12-08T05:11:54Z"
+      "state": "review",
+      "task": "PR 68 docs S13 nunggu CI + review Rukia",
+      "since": "2026-12-08T05:24:24Z"
     },
     "byakuya": {
       "state": "review",
