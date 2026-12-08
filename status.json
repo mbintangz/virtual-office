@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:24:24Z",
+  "updatedAt": "2026-12-08T05:26:33Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -28,9 +28,9 @@
       "since": "2026-12-07T15:21:53Z"
     },
     "inoue": {
-      "state": "review",
-      "task": "PR 68 docs S13 nunggu CI + review Rukia",
-      "since": "2026-12-08T05:24:24Z"
+      "state": "nunggu",
+      "task": "Docs S13 merged; teaser WanGP nunggu PC nyala",
+      "since": "2026-12-08T05:26:33Z"
     },
     "byakuya": {
       "state": "review",
