@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:59:16Z",
+  "updatedAt": "2026-12-08T06:04:23Z",
   "activePlan": "docs/superpowers/plans/2026-12-07-sprint8-11-roadmap.md",
   "agents": {
     "aizen": {
@@ -33,9 +33,9 @@
       "since": "2026-12-08T05:26:33Z"
     },
     "byakuya": {
-      "state": "review",
-      "task": "Review visual S15 PR 72 (air + jejak)",
-      "since": "2026-12-08T05:59:16Z"
+      "state": "nunggu",
+      "task": "PR 72 ACC, nunggu PR S15 berikut",
+      "since": "2026-12-08T06:04:23Z"
     }
   }
 }
